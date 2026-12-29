@@ -9,7 +9,7 @@
 ::
 ::    kind is 'train' or 'ladder'; at is unix ms
 ::
-/+  default-agent, dbug, server
+/+  default-agent, dbug, server, fresh
 |%
 +$  prog     [status=@t note=@t at=@da]
 +$  rep      [trick=@t lands=@ud misses=@ud streak=@ud]
@@ -75,7 +75,9 @@
 ++  handle
   |=  [eyre-id=@ta req=inbound-request:eyre]
   ^-  (quip card state-0)
-  =/  give  (cury give-simple-payload:app:server eyre-id)
+  =/  give
+    |=  p=simple-payload:http
+    (give-simple-payload:app:server eyre-id (~(send fresh bowl req) p))
   ?.  authenticated.req
     =/  rl  (parse-request-line:server url.request.req)
     ?:  ?=([%apps %throw %api *] site.rl)  [(give [[403 ~] ~]) state]
